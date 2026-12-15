@@ -6,6 +6,11 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 10
+    ignore:
+      # CodeQL's Kotlin extractor rejects 2.5.x as too recent
+      # (github/codeql#23167). Remove once CodeQL supports Kotlin 2.5.
+      - dependency-name: "org.jetbrains.kotlin*"
+        versions: ["[2.5.0,)"]
     groups:
       # The Kotlin compiler and its compose/serialization plugins must move together.
       kotlin:
