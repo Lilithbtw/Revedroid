@@ -15,7 +15,9 @@ import app.revedroid.data.api.ApiException
 import app.revedroid.data.api.CloudreveApi
 import app.revedroid.data.api.CloudreveJson
 import app.revedroid.data.net.AuthInterceptor
+import app.revedroid.data.net.BypassInterceptor
 import app.revedroid.data.net.ChallengeMonitor
+import app.revedroid.data.net.CloudflareBypass
 import app.revedroid.data.net.CloudflareInterceptor
 import app.revedroid.data.net.ServerUrls
 import app.revedroid.data.net.SessionManager
@@ -81,22 +83,27 @@ class AppContainer(
     val challengeMonitor = ChallengeMonitor()
     val sessions = SessionManager(store, appScope)
     val appLock = AppLock(store, appScope)
+    val bypass = CloudflareBypass(store, appScope)
 
     /** Must equal the WebView's UA, since Cloudflare binds clearance cookies to it. */
     val userAgent: String =
         runCatching { WebSettings.getDefaultUserAgent(context) }
             .getOrElse { System.getProperty("http.agent") ?: "Revedroid" }
 
+    /** Replaces [userAgent] for servers that only let Revedroid in through a Cloudflare rule. */
+    val bypassUserAgent: String = CloudflareBypass.userAgent(BuildConfig.VERSION_NAME)
+
     @Volatile
     var serverUrl: String? = null
         private set
 
-    /** Cookies + UA only. Used for ping, token refresh, images, and non-Cloudreve hosts. */
+    /** Cookies, UA and the Cloudflare bypass. Used for ping, token refresh, images, and non-Cloudreve hosts. */
     val coreClient: OkHttpClient =
         OkHttpClient
             .Builder()
             .cookieJar(cookieJar)
             .addInterceptor(UserAgentInterceptor(userAgent))
+            .addNetworkInterceptor(BypassInterceptor(bypassUserAgent, bypass::keyFor))
             .connectTimeout(20, TimeUnit.SECONDS)
             .readTimeout(60, TimeUnit.SECONDS)
             .build()
@@ -127,7 +134,7 @@ class AppContainer(
     val fileRepository = FileRepository(this, context.contentResolver)
     val shareRepository = ShareRepository(this)
     val uploads = UploadManager(context, fileRepository, appScope)
-    val downloader = Downloader(context, cookieJar, userAgent)
+    val downloader = Downloader(context, cookieJar, userAgent, bypassUserAgent, bypass::keyFor)
     val fileCache = FileCache(context, coreClient, fileRepository)
     val updater = AppUpdater(context, coreClient)
     val pdfLoader: PdfLoader = SandboxedPdfLoader(context)
@@ -135,6 +142,7 @@ class AppContainer(
     init {
         sessions.refreshClient = coreClient
         sessions.load()
+        bypass.load()
     }
 
     @Synchronized

@@ -39,12 +39,15 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.viewinterop.AndroidView
 import app.revedroid.R
 import app.revedroid.container
+import app.revedroid.data.net.BypassKeys
 import kotlinx.coroutines.delay
 
 /**
  * Hosts Cloudflare's interstitial for [url] in a WebView. The WebView shares
  * its cookie store with OkHttp (see WebViewCookieJar) and uses the same
- * User-Agent, so the clearance cookie it earns is valid for API calls.
+ * User-Agent, so the clearance cookie it earns is valid for API calls. For a
+ * server that needs the Cloudflare bypass, that is Revedroid's own User-Agent,
+ * and the first request carries the bypass header too.
  *
  * Success is detected by inspecting the page: once the URL renders a
  * Cloudreve JSON envelope instead of a challenge, the user is through.
@@ -59,6 +62,7 @@ fun ChallengeScreen(
 ) {
     val context = LocalContext.current
     val cookieJar = context.container.cookieJar
+    val bypassKey = remember(url) { context.container.bypass.keyFor(url) }
     var progress by remember { mutableIntStateOf(0) }
     var finished by remember { mutableStateOf(false) }
 
@@ -70,6 +74,7 @@ fun ChallengeScreen(
                 settings.domStorageEnabled = true
                 settings.loadWithOverviewMode = true
                 settings.useWideViewPort = true
+                if (bypassKey != null) settings.userAgentString = context.container.bypassUserAgent
                 CookieManager.getInstance().setAcceptCookie(true)
                 CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
             }
@@ -116,7 +121,7 @@ fun ChallengeScreen(
                     progress = newProgress
                 }
             }
-        webView.loadUrl(url)
+        if (bypassKey != null) webView.loadUrl(url, mapOf(BypassKeys.HEADER to bypassKey)) else webView.loadUrl(url)
         onDispose {
             webView.stopLoading()
             webView.destroy()

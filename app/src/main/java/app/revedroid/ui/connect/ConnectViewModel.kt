@@ -3,6 +3,7 @@ package app.revedroid.ui.connect
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.revedroid.AppContainer
+import app.revedroid.data.net.BypassOffer
 import app.revedroid.data.net.ServerUrls
 import app.revedroid.data.repo.PingResult
 import app.revedroid.data.store.StoredSession
@@ -26,12 +27,16 @@ sealed interface ConnectStage {
         val afterChallenge: Boolean,
     ) : ConnectStage
 
+    /** [bypass] is set when the user passed the check but Cloudflare still stops the app. */
     data class NeedsChallenge(
         val challengeUrl: String,
+        val bypass: BypassOffer? = null,
     ) : ConnectStage
 
+    /** [bypass] is set when Cloudflare is what stopped the app. */
     data class Failed(
         val message: String,
+        val bypass: BypassOffer? = null,
     ) : ConnectStage
 
     data class Connected(
@@ -62,6 +67,10 @@ sealed interface ConnectEvent {
  *  2. if Cloudflare answers with a challenge, hand its URL to the WebView screen;
  *  3. once the challenge is passed, ping again until HTTP 200 + code 0.
  * Instances without Cloudflare go straight from 1 to connected.
+ *
+ * If Cloudflare blocks the app outright, or keeps challenging it after the
+ * user passed the check, the app turns on the bypass for that server and shows
+ * the header the admin can allow (see CloudflareBypass).
  */
 class ConnectViewModel(
     private val container: AppContainer,
@@ -164,14 +173,21 @@ class ConnectViewModel(
                         continue
                     }
                     val url = ServerUrls.api(target, "site/ping")
+                    if (afterChallenge) {
+                        // Solving it again won't help; offer the bypass, and let the user retry or verify.
+                        val offer = container.bypass.enable(target)
+                        _state.update { it.copy(stage = ConnectStage.NeedsChallenge(url, offer), cloudflareSeen = true) }
+                        return
+                    }
                     _state.update { it.copy(stage = ConnectStage.NeedsChallenge(url), cloudflareSeen = true) }
                     _events.send(ConnectEvent.OpenChallenge(url))
                     return
                 }
 
                 PingResult.Blocked -> {
+                    val offer = container.bypass.enable(target)
                     _state.update {
-                        it.copy(stage = ConnectStage.Failed("Cloudflare is blocking this device. Ask the server admin to allow it."))
+                        it.copy(stage = ConnectStage.Failed("Cloudflare is blocking the app.", offer), cloudflareSeen = true)
                     }
                     return
                 }
