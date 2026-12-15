@@ -34,6 +34,12 @@
     <string name="connect_version">Cloudreve %1$s</string>
     <string name="connect_via_cloudflare">via Cloudflare</string>
     <string name="connect_saved_accounts">Saved accounts</string>
+    <string name="connect_challenge_still_blocked">You passed the check, but Cloudflare still stops the app.</string>
+    <string name="bypass_body">If this is your server, add a Cloudflare custom rule that skips the security checks for requests with this header, then try again. Revedroid only sends it to this server, over HTTPS.</string>
+    <string name="bypass_copy_header">Copy header</string>
+    <string name="bypass_copy_rule">Copy rule</string>
+    <string name="bypass_copied">Copied</string>
+    <string name="bypass_needs_https">Connect with https:// to get a key you can allow in Cloudflare. Revedroid never sends it over plain HTTP.</string>
 
     <!-- Challenge -->
     <string name="challenge_title">Security check</string>

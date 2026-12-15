@@ -118,9 +118,28 @@ Then the app checks whether it can reach the server:
 |---|---|
 | Answers normally | Connects right away |
 | Shows a Cloudflare challenge | Opens the challenge in a WebView so you can pass it, then retries with backoff until the server answers |
-| Blocks the request outright (error 1020, for example) | Tells you so, because retrying won't help |
+| Blocks the request outright (error 1020, for example) | Tells you so, and gives you a key you can allow in Cloudflare |
+| Keeps challenging the app after you pass the check | Gives you the same key |
 
 Once it's through, the app signs you in, or skips straight to your files if it still has a valid session for that server.
+
+### If Cloudflare still won't let the app in
+
+When the Cloudflare check fails, Revedroid makes a random key for that server: 12 to 24 digits and symbols, no letters. The connect screen shows it as a header, with buttons to copy it:
+
+```
+X-Bypass-Revedroid: 4@7|-9$%2*_81
+```
+
+From then on, every request to that server carries the header and the User-Agent `Revedroid/<version>` instead of the WebView's. The key is only sent over HTTPS and only to that server's own address; if a request is redirected to another host or to plain HTTP, the key is left off. On an `http://` address the app doesn't make a key at all.
+
+If you run the server, add a custom rule in Cloudflare (Security, then Security rules; in older dashboards, Security, then WAF, then Custom rules). "Copy rule" copies an expression like this one, with your key in it:
+
+```
+(http.user_agent contains "Revedroid" and any(http.request.headers["x-bypass-revedroid"][*] eq "4@7|-9$%2*_81"))
+```
+
+Set the action to Skip and choose what to skip: the remaining custom rules, and any managed rules, rate limiting rules, or Super Bot Fight Mode that challenge the app. Then tap Retry in the app. A rule can't skip the free plan's Bot Fight Mode, so if that's what blocks the app, turn it off. Anyone who has the key can skip those checks too, so keep it to yourself. Every server gets its own key, and the keys are encrypted with the same Android Keystore key as your sign-in tokens.
 
 The Cloudflare clearance cookie lives in the WebView's cookie manager, which the app's HTTP client shares, so it survives restarts. Requests also send the WebView's User-Agent, since Cloudflare ties clearance to it. If the clearance runs out while you're using the app, Revedroid brings the verification screen back and reloads what you were looking at.
 
@@ -146,7 +165,7 @@ The APK is written to `app/build/outputs/apk/github/debug/app-github-debug.apk`.
 
 The version name comes from the newest `v*` tag in your checkout. Pass `-PrevedroidVersion=1.2.3` to set it yourself.
 
-To run the unit tests (URL handling, ping, Cloudflare detection, version comparison, passcode hashing, request building, and parsing of share and trash listings):
+To run the unit tests (URL handling, ping, Cloudflare detection and the bypass header, version comparison, passcode hashing, request building, and parsing of share and trash listings):
 
 ```sh
 ./gradlew :app:testGithubDebugUnitTest

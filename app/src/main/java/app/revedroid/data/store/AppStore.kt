@@ -17,6 +17,8 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.builtins.MapSerializer
+import kotlinx.serialization.builtins.serializer
 import java.time.Duration
 
 private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "revedroid")
@@ -185,7 +187,22 @@ class AppStore(
         }
     }
 
+    /** Cloudflare bypass keys by server origin, sealed like the accounts. */
+    suspend fun bypassKeys(): Map<String, String> =
+        store.data
+            .first()[BYPASS_KEYS]
+            ?.let(secretBox::decrypt)
+            ?.let { runCatching { CloudreveJson.decodeFromString(bypassSerializer, it) }.getOrNull() }
+            .orEmpty()
+
+    suspend fun setBypassKeys(keys: Map<String, String>) {
+        val sealed = secretBox.encrypt(CloudreveJson.encodeToString(bypassSerializer, keys))
+        store.edit { it[BYPASS_KEYS] = sealed }
+    }
+
     private companion object {
+        val bypassSerializer = MapSerializer(String.serializer(), String.serializer())
+        val BYPASS_KEYS = stringPreferencesKey("bypass_keys")
         val SERVER_URL = stringPreferencesKey("server_url")
         val SESSION = stringPreferencesKey("session")
         val ACCOUNTS = stringPreferencesKey("accounts")
