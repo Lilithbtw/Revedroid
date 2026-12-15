@@ -9,7 +9,7 @@
 [![License: AGPL v3+](https://img.shields.io/badge/license-AGPL--3.0--or--later-blue.svg)](LICENSE)
 ![Android 10+](https://img.shields.io/badge/Android-10%2B-3DDC84.svg)
 
-Revedroid is an Android client for [Cloudreve](https://cloudreve.org) v4, built with Kotlin, Jetpack Compose and Material 3. It lets you sign in to your Cloudreve server from your phone and manage your files: browse folders, upload and download, share links, and empty the trash.
+Revedroid is an Android client for [Cloudreve](https://cloudreve.org) v4. You sign in to your Cloudreve server from your phone and get at your files there: browse folders, upload and download, make share links, empty the trash. It's written in Kotlin with Jetpack Compose and Material 3.
 
 ## Screenshots
 
@@ -25,39 +25,37 @@ Revedroid is an Android client for [Cloudreve](https://cloudreve.org) v4, built 
 |---|---|---|---|
 | <img src="docs/screenshots/share-link.png" width="200" alt="Choosing how long a new link lasts and whether it needs a password"> | <img src="docs/screenshots/settings.png" width="200" alt="Settings with two accounts and the app lock"> | <img src="docs/screenshots/lock.png" width="200" alt="The passcode screen"> | <img src="docs/screenshots/grid-dark.png" width="200" alt="The photo grid in the dark theme"> |
 
-The screenshots come from Android 16 in the emulator, against a local Cloudreve 4.19 server with generated sample files.
+These were taken on Android 16 in the emulator, talking to a local Cloudreve 4.19 server full of generated sample files.
 
 ## Why it exists
 
-Many Cloudreve servers sit behind Cloudflare, and Cloudflare often blocks apps that don't behave like a browser. Revedroid handles that case. When Cloudflare asks for a check, the app shows it in a WebView, then keeps the resulting session, so you don't repeat the check every time.
+A lot of Cloudreve servers sit behind Cloudflare, and Cloudflare likes to block anything that doesn't act like a browser. That's the case Revedroid was built for. When Cloudflare wants a check, the app shows it to you in a WebView and holds on to the session afterwards, so you aren't solving it every time you open the app.
 
 ## Download
 
-Download the latest APK from the [releases tab](https://github.com/Lilithbtw/Revedroid/releases), then install it on your Android device. You may need to allow installs from your browser or file manager first.
+Grab the latest APK from the [releases tab](https://github.com/Lilithbtw/Revedroid/releases) and install it on your phone. Android may ask you to allow installs from your browser or file manager first.
 
-Each version is published as two releases. The `vX.Y.Z` release has `revedroid-vX.Y.Z.apk`, which updates itself from GitHub. The `vX.Y.Z-fdroid` release has `revedroid-vX.Y.Z-fdroid.apk`, the F-Droid build: it leaves out the updater and the permission to install apps, so you update it through F-Droid or by hand. Both are signed with the same key and use the same package name, so you can switch between them without losing your data.
-
-Release APKs are signed with the project's release key, so each release installs over the one before and keeps your sign-in and settings. You don't need to uninstall first.
+Every version comes out as two releases. `vX.Y.Z` has `revedroid-vX.Y.Z.apk`, which updates itself from GitHub. `vX.Y.Z-fdroid` has `revedroid-vX.Y.Z-fdroid.apk`, the F-Droid build, which has no updater and doesn't ask for permission to install apps; you update that one through F-Droid or by hand. Both use the same package name and the project's release key, so you can switch between them, and each release installs over the last one with your sign-in and settings intact. No need to uninstall first.
 
 ## Updating
 
-When you open Revedroid, it checks GitHub for a new release (at most twice a day) and offers to install it. You can also check yourself under Settings, then Updates and about. The update downloads inside the app and Android installs it over the current version, so you stay signed in. The first time, Android asks you to let Revedroid install apps; allow it once and later updates only need a tap on "Update".
+Revedroid checks GitHub for a new release when you open it (twice a day at most) and offers to install it. You can also check yourself under Settings, then Updates and about. The update downloads inside the app and Android installs it over the current version, so you stay signed in. The first time, Android will ask you to let Revedroid install apps. After you allow that once, updating is just a tap on "Update".
 
-Each release gets its version from its tag: `v0.1.3` becomes version 0.1.3 with version code 1003. Releases up to v0.1.2 all reported version 0.1.0 (code 1), so neither Android nor update tools could tell them apart. From v0.1.3 on, every release has a higher version code than the last, and v0.1.3 installs over any earlier release.
+The version comes from the release tag: `v0.1.3` becomes version 0.1.3, version code 1003. Up to v0.1.2, every release reported itself as 0.1.0 (code 1), so neither Android nor update tools could tell them apart. Starting with v0.1.3, each release has a higher version code than the one before, and v0.1.3 installs over any earlier release.
 
-Debug builds use the package name `app.revedroid.debug` and show up as "Revedroid Debug", so they install next to the release app instead of clashing with it. They don't update themselves, and neither does the F-Droid build.
+Debug builds use the package name `app.revedroid.debug` and show up as "Revedroid Debug", so you can have one installed next to the release app. They don't update themselves (neither does the F-Droid build).
 
 ## Features
 
 - Sign in with your password, including Cloudreve's login captchas (image, reCAPTCHA, Turnstile, and Cap) and two-factor codes.
-- Tokens are stored encrypted with an Android Keystore AES-GCM key and refreshed before they expire.
+- Your tokens are encrypted with an Android Keystore AES-GCM key, and the app refreshes them before they expire.
 - Browse files as a list or a grid, with thumbnails, breadcrumbs, sorting, search, pull-to-refresh, and pagination.
 - Create folders, rename items, move them to the trash, and download files through the system DownloadManager.
 - Long-press to select several items. A bar at the bottom moves, downloads or deletes them all at once, or restores and deletes them in the trash.
 - Move files and folders to another folder with a folder picker.
 - Uploads run in the background with a progress notification and a Cancel button, so you can leave the app while they finish.
 - Share files from any app to Revedroid. It asks which folder to upload them to, remembers the last folder you used, and uploads in the background. Shared text becomes a `.txt` file.
-- Create share links that expire after an hour, a day, a week or a month, optionally with a password. To share several items with one link, select them and tap Share. Cloudreve links only a single file or folder, so Revedroid copies the items (or, if you choose, moves them) into a new folder and links that folder. The Shares tab lists your links with their expiry dates, view counts and remaining downloads, and lets you copy, send, open or delete each one.
+- Create share links that expire after an hour, a day, a week or a month, with an optional password. Want one link for several items? Select them and tap Share. Cloudreve can only link a single file or folder, so Revedroid copies the items into a new folder (or moves them, if you'd rather) and links that. The Shares tab lists your links with their expiry dates, view counts and remaining downloads, and you can copy, send, open or delete each one from there.
 - Tap a photo, video, song, or PDF to open it in the app, with pinch-to-zoom for photos and PDFs. Other files open in another app, and every file's menu has an "Open with" entry for choosing the app yourself.
 - Restore items from the trash, delete them permanently, or empty the trash.
 - Upload in chunks to `local` and `remote` (slave node) storage policies, and to any policy running in relay mode.
@@ -68,17 +66,17 @@ Debug builds use the package name `app.revedroid.debug` and show up as "Revedroi
 
 ## How connecting works
 
-Enter your server address. If you leave out the scheme, Revedroid assumes HTTPS. If you paste a full `/api/v4` URL, the suffix is removed for you, and installs that live under a sub-path keep their path.
+Type in your server address. Leave out the scheme and Revedroid assumes HTTPS. Paste a full `/api/v4` URL and it strips the suffix for you; servers installed under a sub-path keep their path.
 
-The app then checks that the server is reachable:
+Then the app checks whether it can reach the server:
 
-- If there is no Cloudflare challenge, the app connects right away.
-- If Cloudflare shows a challenge, the app opens it in a WebView so you can pass the check. It then tries again, with backoff, until the server responds.
-- If Cloudflare blocks the request outright (error 1020, for example), the app tells you so. Retrying won't help in that case.
+- No Cloudflare challenge: it connects right away.
+- A Cloudflare challenge: it opens the challenge in a WebView so you can pass it, then retries with backoff until the server answers.
+- An outright block from Cloudflare (error 1020, for example): it tells you so, because retrying won't help.
 
-Once the server is reachable, the app signs you in, or takes you straight to your files if it already has a valid session for that server.
+Once it's through, the app signs you in, or skips straight to your files if it still has a valid session for that server.
 
-The Cloudflare clearance cookie is stored in the WebView's cookie manager and shared with the app's HTTP client, so it survives restarts. Requests also use the WebView's User-Agent, because Cloudflare ties clearance to it. If the clearance expires during use, Revedroid shows the verification screen again and refreshes the current view afterwards.
+The Cloudflare clearance cookie lives in the WebView's cookie manager, which the app's HTTP client shares, so it survives restarts. Requests also send the WebView's User-Agent, since Cloudflare ties clearance to it. If the clearance runs out while you're using the app, Revedroid brings the verification screen back and reloads what you were looking at.
 
 ## Not supported yet
 
@@ -90,7 +88,7 @@ The Cloudflare clearance cookie is stored in the WebView's cookie manager and sh
 
 ## Compile from source
 
-Requirements: JDK 17 and the Android SDK with compileSdk 37.2. The minimum supported Android version is 29 (Android 10).
+You need JDK 17 and the Android SDK with compileSdk 37.2. The app runs on Android 10 (API 29) and up.
 
 ```sh
 git clone git@github.com:Lilithbtw/Revedroid.git
@@ -121,7 +119,7 @@ keyPassword=…
 
 Neither the keystore nor this file is committed, and `.gitignore` excludes both. You can also set `REVEDROID_KEYSTORE_PATH`, `REVEDROID_KEYSTORE_PASSWORD`, `REVEDROID_KEY_ALIAS`, and `REVEDROID_KEY_PASSWORD` as environment variables. If neither source is set, the release APK is built unsigned.
 
-Back up the keystore. Android only installs updates signed with the same key, so losing it means existing users have to uninstall the app before they can upgrade.
+Back up the keystore. Android only accepts updates signed with the same key, so if you lose it, everyone who has the app installed has to uninstall it before they can upgrade.
 
 ### F-Droid build
 
@@ -191,7 +189,7 @@ The launcher icon's editable SVG sources and a 512 px PNG for app stores are in 
 
 ## Contributing
 
-Bug reports and pull requests are welcome on [GitHub](https://github.com/Lilithbtw/Revedroid/issues). Before opening a pull request, run `./gradlew ktlintCheck :app:testGithubDebugUnitTest`; CI runs the same checks, plus Android lint and the F-Droid build. If you report a connection problem, say which Cloudreve version you run and whether the server is behind Cloudflare.
+Bug reports and pull requests are welcome on [GitHub](https://github.com/Lilithbtw/Revedroid/issues). Before you open a pull request, run `./gradlew ktlintCheck :app:testGithubDebugUnitTest`. CI runs the same checks, plus Android lint and the F-Droid build. If you're reporting a connection problem, mention your Cloudreve version and whether the server is behind Cloudflare.
 
 ## License
 
