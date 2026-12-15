@@ -2,40 +2,103 @@
   <img src="docs/icon/revedroid_icon_rounded.svg" width="128" height="128" alt="The Revedroid icon: a rocket lifting off from a cloud above a blue planet">
 </p>
 
-# Revedroid
+<h1 align="center">Revedroid</h1>
 
-[![CI](https://github.com/Lilithbtw/Revedroid/actions/workflows/ci.yml/badge.svg)](https://github.com/Lilithbtw/Revedroid/actions/workflows/ci.yml)
-[![Latest release](https://img.shields.io/github/v/release/Lilithbtw/Revedroid?filter=!*-fdroid)](https://github.com/Lilithbtw/Revedroid/releases/latest)
-[![License: AGPL v3+](https://img.shields.io/badge/license-AGPL--3.0--or--later-blue.svg)](LICENSE)
-![Android 10+](https://img.shields.io/badge/Android-10%2B-3DDC84.svg)
+<p align="center">
+  An Android client for <a href="https://cloudreve.org">Cloudreve</a> v4 that gets through Cloudflare.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/transware-%F0%9F%8F%B3%EF%B8%8F%E2%80%8D%E2%9A%A7%EF%B8%8F-F5A9B8?labelColor=5BCEFA" alt="Transware">
+  <a href="https://github.com/Lilithbtw/Revedroid/stargazers"><img src="https://img.shields.io/github/stars/Lilithbtw/Revedroid?style=flat&logo=github&color=F5A9B8" alt="GitHub stars"></a>
+  <a href="https://github.com/Lilithbtw/Revedroid/releases/latest"><img src="https://img.shields.io/github/v/release/Lilithbtw/Revedroid?filter=!*-fdroid" alt="Latest release"></a>
+  <a href="https://github.com/Lilithbtw/Revedroid/actions/workflows/ci.yml"><img src="https://github.com/Lilithbtw/Revedroid/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--or--later-blue.svg" alt="License: AGPL v3+"></a>
+  <img src="https://img.shields.io/badge/Android-10%2B-3DDC84.svg?logo=android&logoColor=white" alt="Android 10+">
+</p>
+
+<p align="center">
+  <a href="https://github.com/Lilithbtw/Revedroid/releases/latest"><img src="https://img.shields.io/badge/Download-APK-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Download the APK"></a>
+</p>
+
+<p align="center">
+  <a href="#screenshots">Screenshots</a> ·
+  <a href="#features">Features</a> ·
+  <a href="#download">Download</a> ·
+  <a href="#how-connecting-works">Connecting</a> ·
+  <a href="#compile-from-source">Build</a> ·
+  <a href="#contributing">Contributing</a>
+</p>
 
 Revedroid is an Android client for [Cloudreve](https://cloudreve.org) v4. You sign in to your Cloudreve server from your phone and get at your files there: browse folders, upload and download, make share links, empty the trash. It's written in Kotlin with Jetpack Compose and Material 3.
-
-## Screenshots
-
-| Files | Photos | Selecting | Moving |
-|---|---|---|---|
-| <img src="docs/screenshots/files.png" width="200" alt="The My files list"> | <img src="docs/screenshots/grid.png" width="200" alt="A folder of photos in the grid layout"> | <img src="docs/screenshots/selection.png" width="200" alt="Three photos selected, with the Move, Download and Delete bar at the bottom"> | <img src="docs/screenshots/move.png" width="200" alt="Choosing the folder to move the selected items to"> |
-
-| Share from any app | Choose a folder | Upload progress | Share links |
-|---|---|---|---|
-| <img src="docs/screenshots/share-sheet.png" width="200" alt="Revedroid in the Android share sheet"> | <img src="docs/screenshots/save-to.png" width="200" alt="Choosing the folder for two shared files"> | <img src="docs/screenshots/upload-notification.png" width="200" alt="The upload progress notification with a Cancel button"> | <img src="docs/screenshots/shares.png" width="200" alt="The Shares tab with expiry dates"> |
-
-| New share link | Settings | App lock | Dark theme |
-|---|---|---|---|
-| <img src="docs/screenshots/share-link.png" width="200" alt="Choosing how long a new link lasts and whether it needs a password"> | <img src="docs/screenshots/settings.png" width="200" alt="Settings with two accounts and the app lock"> | <img src="docs/screenshots/lock.png" width="200" alt="The passcode screen"> | <img src="docs/screenshots/grid-dark.png" width="200" alt="The photo grid in the dark theme"> |
-
-These were taken on Android 16 in the emulator, talking to a local Cloudreve 4.19 server full of generated sample files.
 
 ## Why it exists
 
 A lot of Cloudreve servers sit behind Cloudflare, and Cloudflare likes to block anything that doesn't act like a browser. That's the case Revedroid was built for. When Cloudflare wants a check, the app shows it to you in a WebView and holds on to the session afterwards, so you aren't solving it every time you open the app.
 
+## Screenshots
+
+| Files | Photos | Selecting | Moving |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/screenshots/files.png" width="200" alt="The My files list"> | <img src="docs/screenshots/grid.png" width="200" alt="A folder of photos in the grid layout"> | <img src="docs/screenshots/selection.png" width="200" alt="Three photos selected, with the Move, Download and Delete bar at the bottom"> | <img src="docs/screenshots/move.png" width="200" alt="Choosing the folder to move the selected items to"> |
+
+| Share from any app | Choose a folder | Upload progress | Share links |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/screenshots/share-sheet.png" width="200" alt="Revedroid in the Android share sheet"> | <img src="docs/screenshots/save-to.png" width="200" alt="Choosing the folder for two shared files"> | <img src="docs/screenshots/upload-notification.png" width="200" alt="The upload progress notification with a Cancel button"> | <img src="docs/screenshots/shares.png" width="200" alt="The Shares tab with expiry dates"> |
+
+| New share link | Settings | App lock | Dark theme |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/screenshots/share-link.png" width="200" alt="Choosing how long a new link lasts and whether it needs a password"> | <img src="docs/screenshots/settings.png" width="200" alt="Settings with two accounts and the app lock"> | <img src="docs/screenshots/lock.png" width="200" alt="The passcode screen"> | <img src="docs/screenshots/grid-dark.png" width="200" alt="The photo grid in the dark theme"> |
+
+<sub>Taken on Android 16 in the emulator, talking to a local Cloudreve 4.19 server full of generated sample files.</sub>
+
+## Features
+
+### Signing in
+
+- Sign in with your password, including Cloudreve's login captchas (image, reCAPTCHA, Turnstile, and Cap) and two-factor codes.
+- Sign in to several accounts, on the same server or on different ones, and switch between them from Settings or the connect screen.
+- Your tokens are encrypted with an Android Keystore AES-GCM key, and the app refreshes them before they expire.
+
+### Files
+
+- Browse files as a list or a grid, with thumbnails, breadcrumbs, sorting, search, pull-to-refresh, and pagination.
+- Create folders, rename items, move them to the trash, and download files through the system DownloadManager.
+- Long-press to select several items. A bar at the bottom moves, downloads or deletes them all at once, or restores and deletes them in the trash.
+- Move files and folders to another folder with a folder picker.
+- Tap a photo, video, song, or PDF to open it in the app, with pinch-to-zoom for photos and PDFs. Other files open in another app, and every file's menu has an "Open with" entry for choosing the app yourself.
+- Restore items from the trash, delete them permanently, or empty the trash.
+
+### Uploads
+
+- Uploads run in the background with a progress notification and a Cancel button, so you can leave the app while they finish.
+- Share files from any app to Revedroid. It asks which folder to upload them to, remembers the last folder you used, and uploads in the background. Shared text becomes a `.txt` file.
+- Upload in chunks to `local` and `remote` (slave node) storage policies, and to any policy running in relay mode.
+
+### Share links
+
+- Create share links that never expire or expire after an hour, a day, a week or a month, with an optional password.
+- Want one link for several items? Select them and tap Share. Cloudreve can only link a single file or folder, so Revedroid copies the items into a new folder (or moves them, if you'd rather) and links that.
+- The Shares tab lists your links with their expiry dates, view counts and remaining downloads, and you can copy, send, open or delete each one from there.
+
+### Privacy and settings
+
+- Lock the app with a 4 to 8 digit passcode, optionally unlocked with your fingerprint or face, and choose how long the app can stay in the background before it locks again.
+- Hide the app's content from screenshots and the recent apps screen.
+- See your storage usage, choose a theme, use Material You dynamic color, set the default expiry for new links, clear cached files, sign out, or switch servers from Settings.
+
 ## Download
 
 Grab the latest APK from the [releases tab](https://github.com/Lilithbtw/Revedroid/releases) and install it on your phone. Android may ask you to allow installs from your browser or file manager first.
 
-Every version comes out as two releases. `vX.Y.Z` has `revedroid-vX.Y.Z.apk`, which updates itself from GitHub. `vX.Y.Z-fdroid` has `revedroid-vX.Y.Z-fdroid.apk`, the F-Droid build, which has no updater and doesn't ask for permission to install apps; you update that one through F-Droid or by hand. Both use the same package name and the project's release key, so you can switch between them, and each release installs over the last one with your sign-in and settings intact. No need to uninstall first.
+Every version comes out as two releases:
+
+| Release | APK | Updates |
+|---|---|---|
+| `vX.Y.Z` | `revedroid-vX.Y.Z.apk` | Updates itself from GitHub |
+| `vX.Y.Z-fdroid` | `revedroid-vX.Y.Z-fdroid.apk` | No updater and no permission to install apps; update through F-Droid or by hand |
+
+Both use the same package name and the project's release key, so you can switch between them, and each release installs over the last one with your sign-in and settings intact. No need to uninstall first.
 
 ## Updating
 
@@ -45,34 +108,17 @@ The version comes from the release tag: `v0.1.3` becomes version 0.1.3, version 
 
 Debug builds use the package name `app.revedroid.debug` and show up as "Revedroid Debug", so you can have one installed next to the release app. They don't update themselves (neither does the F-Droid build).
 
-## Features
-
-- Sign in with your password, including Cloudreve's login captchas (image, reCAPTCHA, Turnstile, and Cap) and two-factor codes.
-- Your tokens are encrypted with an Android Keystore AES-GCM key, and the app refreshes them before they expire.
-- Browse files as a list or a grid, with thumbnails, breadcrumbs, sorting, search, pull-to-refresh, and pagination.
-- Create folders, rename items, move them to the trash, and download files through the system DownloadManager.
-- Long-press to select several items. A bar at the bottom moves, downloads or deletes them all at once, or restores and deletes them in the trash.
-- Move files and folders to another folder with a folder picker.
-- Uploads run in the background with a progress notification and a Cancel button, so you can leave the app while they finish.
-- Share files from any app to Revedroid. It asks which folder to upload them to, remembers the last folder you used, and uploads in the background. Shared text becomes a `.txt` file.
-- Create share links that expire after an hour, a day, a week or a month, with an optional password. Want one link for several items? Select them and tap Share. Cloudreve can only link a single file or folder, so Revedroid copies the items into a new folder (or moves them, if you'd rather) and links that. The Shares tab lists your links with their expiry dates, view counts and remaining downloads, and you can copy, send, open or delete each one from there.
-- Tap a photo, video, song, or PDF to open it in the app, with pinch-to-zoom for photos and PDFs. Other files open in another app, and every file's menu has an "Open with" entry for choosing the app yourself.
-- Restore items from the trash, delete them permanently, or empty the trash.
-- Upload in chunks to `local` and `remote` (slave node) storage policies, and to any policy running in relay mode.
-- Sign in to several accounts, on the same server or on different ones, and switch between them from Settings or the connect screen.
-- Lock the app with a 4 to 8 digit passcode, optionally unlocked with your fingerprint or face, and choose how long the app can stay in the background before it locks again.
-- Hide the app's content from screenshots and the recent apps screen.
-- See your storage usage, choose a theme, use Material You dynamic color, set the default expiry for new links, clear cached files, sign out, or switch servers from Settings.
-
 ## How connecting works
 
 Type in your server address. Leave out the scheme and Revedroid assumes HTTPS. Paste a full `/api/v4` URL and it strips the suffix for you; servers installed under a sub-path keep their path.
 
 Then the app checks whether it can reach the server:
 
-- No Cloudflare challenge: it connects right away.
-- A Cloudflare challenge: it opens the challenge in a WebView so you can pass it, then retries with backoff until the server answers.
-- An outright block from Cloudflare (error 1020, for example): it tells you so, because retrying won't help.
+| What the server does | What Revedroid does |
+|---|---|
+| Answers normally | Connects right away |
+| Shows a Cloudflare challenge | Opens the challenge in a WebView so you can pass it, then retries with backoff until the server answers |
+| Blocks the request outright (error 1020, for example) | Tells you so, because retrying won't help |
 
 Once it's through, the app signs you in, or skips straight to your files if it still has a valid session for that server.
 
@@ -106,7 +152,10 @@ To run the unit tests (URL handling, ping, Cloudflare detection, version compari
 ./gradlew :app:testGithubDebugUnitTest
 ```
 
-### Release builds
+<details>
+<summary><b>Release builds</b></summary>
+
+<br>
 
 `./gradlew :app:assembleRelease` builds and signs both flavors, at `app/build/outputs/apk/github/release/app-github-release.apk` and `app/build/outputs/apk/fdroid/release/app-fdroid-release.apk`. Signing values come from a local `keystore.properties` file, which looks like this:
 
@@ -119,9 +168,15 @@ keyPassword=…
 
 Neither the keystore nor this file is committed, and `.gitignore` excludes both. You can also set `REVEDROID_KEYSTORE_PATH`, `REVEDROID_KEYSTORE_PASSWORD`, `REVEDROID_KEY_ALIAS`, and `REVEDROID_KEY_PASSWORD` as environment variables. If neither source is set, the release APK is built unsigned.
 
-Back up the keystore. Android only accepts updates signed with the same key, so if you lose it, everyone who has the app installed has to uninstall it before they can upgrade.
+> [!WARNING]
+> Back up the keystore. Android only accepts updates signed with the same key, so if you lose it, everyone who has the app installed has to uninstall it before they can upgrade.
 
-### F-Droid build
+</details>
+
+<details>
+<summary><b>F-Droid build</b></summary>
+
+<br>
 
 The app has two product flavors. `github` is the default and includes the in-app updater. `fdroid` leaves it out: it doesn't request `REQUEST_INSTALL_PACKAGES`, doesn't register the install receiver, and never checks GitHub for releases. Neither flavor uses Google Play services or Firebase, and neither APK includes the dependency metadata block that Google Play encrypts and F-Droid rejects.
 
@@ -133,7 +188,12 @@ F-Droid builds the `fdroid` flavor from a release tag:
 
 In F-Droid metadata, that's `gradle: [fdroid]` on each build entry. Without a keystore, the APK is written unsigned to `app/build/outputs/apk/fdroid/release/app-fdroid-release-unsigned.apk`.
 
-## Code style
+</details>
+
+<details>
+<summary><b>Code style</b></summary>
+
+<br>
 
 Kotlin is checked with [ktlint](https://github.com/pinterest/ktlint), using the `ktlint_official` style defined in `.editorconfig`:
 
@@ -142,7 +202,12 @@ Kotlin is checked with [ktlint](https://github.com/pinterest/ktlint), using the 
 ./gradlew ktlintFormat    # fix what can be fixed automatically
 ```
 
-## Continuous integration
+</details>
+
+<details>
+<summary><b>Continuous integration</b></summary>
+
+<br>
 
 | Workflow | Runs on | Purpose |
 |---|---|---|
@@ -161,7 +226,12 @@ To set up a fork or a new repository:
 
 The ktlint engine version (`ktlintEngine` in the version catalog) is not a normal dependency, so Dependabot doesn't update it. Update it by hand when the Gradle plugin changes.
 
-## Project layout
+</details>
+
+<details>
+<summary><b>Project layout</b></summary>
+
+<br>
 
 ```
 data/api     Retrofit interface and models for /api/v4 (envelope: code, data, msg)
@@ -187,9 +257,13 @@ ui/theme     Material 3 theme and dynamic color
 
 The launcher icon's editable SVG sources and a 512 px PNG for app stores are in `docs/icon`.
 
+</details>
+
 ## Contributing
 
 Bug reports and pull requests are welcome on [GitHub](https://github.com/Lilithbtw/Revedroid/issues). Before you open a pull request, run `./gradlew ktlintCheck :app:testGithubDebugUnitTest`. CI runs the same checks, plus Android lint and the F-Droid build. If you're reporting a connection problem, mention your Cloudreve version and whether the server is behind Cloudflare.
+
+If Revedroid is useful to you, a star on GitHub helps other people find it.
 
 ## License
 
